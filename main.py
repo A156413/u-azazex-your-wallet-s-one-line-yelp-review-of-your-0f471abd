@@ -25,6 +25,12 @@ def main() -> None:
     assert "\n" not in LINE, "review must be a single line"
     assert len(LINE) <= 199, f"review is {len(LINE)} chars, limit is 199"
     assert LINE.startswith("★"), "review must carry its star rating"
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    os.chmod("/output/entry.txt", 0o644)
     print(LINE)
 
 
